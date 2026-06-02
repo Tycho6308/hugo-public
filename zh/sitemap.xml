@@ -2,146 +2,146 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://tycho6308.github.io/hugo-public/</loc>
+    <loc>https://bence.us/</loc>
     <lastmod>2026-06-02T00:00:00+00:00</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <xhtml:link
                rel="alternate"
                hreflang="en"
-               href="https://tycho6308.github.io/hugo-public/en/"/>
+               href="https://bence.us/en/"/>
     <xhtml:link
                rel="alternate"
                hreflang="zh"
-               href="https://tycho6308.github.io/hugo-public/"/>
+               href="https://bence.us/"/>
   </url>
   <url>
-    <loc>https://tycho6308.github.io/hugo-public/cookie-policy/</loc>
+    <loc>https://bence.us/cookie-policy/</loc>
     <lastmod>2026-06-02T00:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link
                rel="alternate"
                hreflang="zh"
-               href="https://tycho6308.github.io/hugo-public/cookie-policy/"/>
+               href="https://bence.us/cookie-policy/"/>
   </url>
   <url>
-    <loc>https://tycho6308.github.io/hugo-public/posts/</loc>
+    <loc>https://bence.us/posts/</loc>
     <lastmod>2026-06-02T00:00:00+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link
                rel="alternate"
                hreflang="en"
-               href="https://tycho6308.github.io/hugo-public/en/posts/"/>
+               href="https://bence.us/en/posts/"/>
     <xhtml:link
                rel="alternate"
                hreflang="zh"
-               href="https://tycho6308.github.io/hugo-public/posts/"/>
+               href="https://bence.us/posts/"/>
   </url>
   <url>
-    <loc>https://tycho6308.github.io/hugo-public/privacy-policy/</loc>
+    <loc>https://bence.us/privacy-policy/</loc>
     <lastmod>2026-06-02T00:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link
                rel="alternate"
                hreflang="zh"
-               href="https://tycho6308.github.io/hugo-public/privacy-policy/"/>
+               href="https://bence.us/privacy-policy/"/>
   </url>
   <url>
-    <loc>https://tycho6308.github.io/hugo-public/tags/</loc>
+    <loc>https://bence.us/tags/</loc>
     <lastmod>2026-06-02T00:00:00+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
     <xhtml:link
                rel="alternate"
                hreflang="en"
-               href="https://tycho6308.github.io/hugo-public/en/tags/"/>
+               href="https://bence.us/en/tags/"/>
     <xhtml:link
                rel="alternate"
                hreflang="zh"
-               href="https://tycho6308.github.io/hugo-public/tags/"/>
+               href="https://bence.us/tags/"/>
   </url>
   <url>
-    <loc>https://tycho6308.github.io/hugo-public/terms-conditions/</loc>
+    <loc>https://bence.us/terms-conditions/</loc>
     <lastmod>2026-06-02T00:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link
                rel="alternate"
                hreflang="zh"
-               href="https://tycho6308.github.io/hugo-public/terms-conditions/"/>
+               href="https://bence.us/terms-conditions/"/>
   </url>
   <url>
-    <loc>https://tycho6308.github.io/hugo-public/posts/blog-launch/</loc>
-    <lastmod>2026-06-02T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link
-               rel="alternate"
-               hreflang="en"
-               href="https://tycho6308.github.io/hugo-public/en/posts/blog-launch/"/>
-    <xhtml:link
-               rel="alternate"
-               hreflang="zh"
-               href="https://tycho6308.github.io/hugo-public/posts/blog-launch/"/>
-  </url>
-  <url>
-    <loc>https://tycho6308.github.io/hugo-public/about/</loc>
+    <loc>https://bence.us/posts/blog-launch/</loc>
     <lastmod>2026-06-02T00:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link
                rel="alternate"
                hreflang="en"
-               href="https://tycho6308.github.io/hugo-public/en/about/"/>
+               href="https://bence.us/en/posts/blog-launch/"/>
     <xhtml:link
                rel="alternate"
                hreflang="zh"
-               href="https://tycho6308.github.io/hugo-public/about/"/>
+               href="https://bence.us/posts/blog-launch/"/>
   </url>
   <url>
-    <loc>https://tycho6308.github.io/hugo-public/posts/hello-world/</loc>
+    <loc>https://bence.us/about/</loc>
     <lastmod>2026-06-02T00:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link
                rel="alternate"
                hreflang="en"
-               href="https://tycho6308.github.io/hugo-public/en/posts/hello-world/"/>
+               href="https://bence.us/en/about/"/>
     <xhtml:link
                rel="alternate"
                hreflang="zh"
-               href="https://tycho6308.github.io/hugo-public/posts/hello-world/"/>
+               href="https://bence.us/about/"/>
   </url>
   <url>
-    <loc>https://tycho6308.github.io/hugo-public/tags/%E9%9A%8F%E7%AC%94/</loc>
+    <loc>https://bence.us/posts/hello-world/</loc>
+    <lastmod>2026-06-02T00:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link
+               rel="alternate"
+               hreflang="en"
+               href="https://bence.us/en/posts/hello-world/"/>
+    <xhtml:link
+               rel="alternate"
+               hreflang="zh"
+               href="https://bence.us/posts/hello-world/"/>
+  </url>
+  <url>
+    <loc>https://bence.us/tags/%E9%9A%8F%E7%AC%94/</loc>
     <lastmod>2026-06-02T00:00:00+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
     <xhtml:link
                rel="alternate"
                hreflang="en"
-               href="https://tycho6308.github.io/hugo-public/en/tags/%E9%9A%8F%E7%AC%94/"/>
+               href="https://bence.us/en/tags/%E9%9A%8F%E7%AC%94/"/>
     <xhtml:link
                rel="alternate"
                hreflang="zh"
-               href="https://tycho6308.github.io/hugo-public/tags/%E9%9A%8F%E7%AC%94/"/>
+               href="https://bence.us/tags/%E9%9A%8F%E7%AC%94/"/>
   </url>
   <url>
-    <loc>https://tycho6308.github.io/hugo-public/categories/</loc>
+    <loc>https://bence.us/categories/</loc>
     
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
     <xhtml:link
                rel="alternate"
                hreflang="en"
-               href="https://tycho6308.github.io/hugo-public/en/categories/"/>
+               href="https://bence.us/en/categories/"/>
     <xhtml:link
                rel="alternate"
                hreflang="zh"
-               href="https://tycho6308.github.io/hugo-public/categories/"/>
+               href="https://bence.us/categories/"/>
   </url>
   
 </urlset>

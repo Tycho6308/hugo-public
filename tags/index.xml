@@ -2,17 +2,17 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Tags on Bence Blog</title>
-    <link>https://tycho6308.github.io/hugo-public/tags/</link>
+    <link>https://bence.us/tags/</link>
     <description>Recent content in Tags on Bence Blog</description>
     <generator>Hugo</generator>
     <language>zh-CN</language>
     <lastBuildDate>Tue, 02 Jun 2026 00:00:00 +0000</lastBuildDate>
-    <atom:link href="https://tycho6308.github.io/hugo-public/tags/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://bence.us/tags/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>随笔</title>
-      <link>https://tycho6308.github.io/hugo-public/tags/%E9%9A%8F%E7%AC%94/</link>
+      <link>https://bence.us/tags/%E9%9A%8F%E7%AC%94/</link>
       <pubDate>Tue, 02 Jun 2026 00:00:00 +0000</pubDate>
-      <guid>https://tycho6308.github.io/hugo-public/tags/%E9%9A%8F%E7%AC%94/</guid>
+      <guid>https://bence.us/tags/%E9%9A%8F%E7%AC%94/</guid>
       <description></description>
     </item>
   </channel>
