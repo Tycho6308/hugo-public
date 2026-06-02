@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>随笔 on Bence Blog</title>
+    <link>https://tycho6308.github.io/hugo-public/en/tags/%E9%9A%8F%E7%AC%94/</link>
+    <description>Recent content in 随笔 on Bence Blog</description>
+    <generator>Hugo</generator>
+    <language>en-US</language>
+    <lastBuildDate>Tue, 02 Jun 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://tycho6308.github.io/hugo-public/en/tags/%E9%9A%8F%E7%AC%94/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Hello, World!</title>
+      <link>https://tycho6308.github.io/hugo-public/en/posts/hello-world/</link>
+      <pubDate>Tue, 02 Jun 2026 00:00:00 +0000</pubDate>
+      <guid>https://tycho6308.github.io/hugo-public/en/posts/hello-world/</guid>
+      <description>&lt;p&gt;This is my first blog post. The blog is built with &lt;strong&gt;Hugo&lt;/strong&gt; and the &lt;a href=&#34;https://github.com/Livour/hugo-mana-theme&#34;&gt;Mana Theme&lt;/a&gt;.&lt;/p&gt;&#xA;&lt;h2 id=&#34;about-this-blog&#34;&gt;About This Blog&lt;/h2&gt;&#xA;&lt;p&gt;I&amp;rsquo;ll be sharing my thoughts on technology and life here.&lt;/p&gt;&#xA;&lt;h2 id=&#34;markdown-test&#34;&gt;Markdown Test&lt;/h2&gt;&#xA;&lt;h3 id=&#34;code-block&#34;&gt;Code Block&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;k&#34;&gt;def&lt;/span&gt; &lt;span class=&#34;nf&#34;&gt;hello&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;():&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    &lt;span class=&#34;nb&#34;&gt;print&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;s2&#34;&gt;&amp;#34;Hello, World!&amp;#34;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;blockquote&#34;&gt;Blockquote&lt;/h3&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;A journey of a thousand miles begins with a single step.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;h3 id=&#34;alert&#34;&gt;Alert&lt;/h3&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;[!TIP]&#xA;This is a tip alert.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;[!WARNING]&#xA;This is a warning.&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
+    </item>
+  </channel>
+</rss>
