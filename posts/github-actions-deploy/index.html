@@ -1,0 +1,995 @@
+<!doctype html>
+<html lang="zh-CN" class="h-full">
+  <head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="language" content="zh-CN">
+<meta name="theme-color" content="#3B82F6">
+<script>
+  
+  (function () {
+    const storedTheme = localStorage.getItem("theme");
+    const systemPrefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
+    const theme = storedTheme || (systemPrefersLight ? "light" : "dark");
+    document.documentElement.setAttribute("data-theme", theme);
+  })();
+  
+  (function(){var t=sessionStorage.getItem('mana_pt');if(t){document.documentElement.setAttribute('data-page-enter',t);sessionStorage.removeItem('mana_pt');}})();
+  
+  window.MANA_SEARCH_INDEX_URL = '\/index.json';
+  
+  window.MANA_LANG_PREFIXES = ['zh','en'];
+</script>
+<title>GitHub 免费部署静态博客之自动部署 | Bence Blog</title>
+<meta
+  name="description"
+  content="
+    使用 Hugo &#43; GitHub Actions 自动构建部署静态博客到 GitHub Pages
+  
+  ">
+
+
+  <meta name="keywords" content="教程, Hugo, GitHub">
+
+
+
+  <meta name="author" content="Bence">
+
+
+
+<link rel="canonical" href="https://bence.us/posts/github-actions-deploy/">
+
+
+<link rel="alternate" hreflang="en-US" href="https://bence.us/en/posts/github-actions-deploy/">
+<link rel="alternate" hreflang="zh-CN" href="https://bence.us/posts/github-actions-deploy/"><link rel="alternate" hreflang="x-default" href="https://bence.us/posts/github-actions-deploy/">
+
+
+<meta name="robots" content="index, follow">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="GitHub 免费部署静态博客之自动部署 | Bence Blog">
+<meta property="og:description" content="使用 Hugo &#43; GitHub Actions 自动构建部署静态博客到 GitHub Pages">
+<meta property="og:url" content="https://bence.us/posts/github-actions-deploy/">
+<meta property="og:site_name" content="Bence Blog"><meta property="article:published_time" content="2026-06-03T00:00:00&#43;08:00">
+  <meta
+    property="article:modified_time"
+    content="2026-06-03T00:00:00&#43;08:00"><meta property="article:section" content="教程"><meta property="article:tag" content="教程"><meta property="article:tag" content="Hugo"><meta property="article:tag" content="GitHub">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GitHub 免费部署静态博客之自动部署 | Bence Blog">
+<meta name="twitter:description" content="使用 Hugo &#43; GitHub Actions 自动构建部署静态博客到 GitHub Pages">
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+  
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","email":"benceintl@gmail.com","name":"Bence"},"dateModified":"2026-06-03T00:00:00+08:00","datePublished":"2026-06-03T00:00:00+08:00","description":"使用 Hugo + GitHub Actions 自动构建部署静态博客到 GitHub Pages","headline":"GitHub 免费部署静态博客之自动部署","inLanguage":"zh-CN","keywords":["教程","Hugo","GitHub"],"mainEntityOfPage":{"@id":"https://bence.us/posts/github-actions-deploy/","@type":"WebPage"},"publisher":{"@type":"Organization","name":"Bence Blog","url":"https://bence.us/"},"timeRequired":"PT2M","url":"https://bence.us/posts/github-actions-deploy/","wordCount":294}</script>
+
+
+
+  
+  
+  
+    
+  
+  
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://bence.us/","name":"首页","position":1},{"@type":"ListItem","item":"https://bence.us/posts/","name":"文章","position":2},{"@type":"ListItem","item":"https://bence.us/posts/github-actions-deploy/","name":"GitHub 免费部署静态博客之自动部署","position":3}]}</script>
+
+
+
+
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+  rel="stylesheet"
+  media="print"
+  onload="this.media='all'">
+<noscript>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+</noscript>
+
+<link rel="stylesheet" href="/css/theme.min.29a2f04a9f41258e6c40c77a2b2be43ac8a3a9805c65165860d8b8ec5c442050.css">
+
+
+  <link
+    rel="stylesheet"
+    href="/css/syntax-dark.min.b01037e5609e6260b74d6fcdd6d5131e8dcbc4d46d6ef4bfbe5a60bdfc1a9f30.css"
+    id="syntax-dark-theme"
+    class="syntax-theme">
+  <link
+    rel="stylesheet"
+    href="/css/syntax-light.min.9602bc2fcef52b4c62e05eae14b48ba428e114f116e993e504d83ed5a3aeda98.css"
+    id="syntax-light-theme"
+    class="syntax-theme"
+    disabled><script>
+  
+  (function () {
+    const storedTheme = localStorage.getItem("theme");
+    const systemPrefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
+    const theme = storedTheme || (systemPrefersLight ? "light" : "dark");
+
+    const syntaxDark = document.getElementById("syntax-dark-theme");
+    const syntaxLight = document.getElementById("syntax-light-theme");
+
+    if (theme === "light") {
+      if (syntaxDark) syntaxDark.disabled = true;
+      if (syntaxLight) syntaxLight.disabled = false;
+    } else {
+      if (syntaxDark) syntaxDark.disabled = false;
+      if (syntaxLight) syntaxLight.disabled = true;
+    }
+
+    
+    const observer = new MutationObserver(() => {
+      const currentTheme = document.documentElement.getAttribute("data-theme");
+      if (currentTheme === "light") {
+        if (syntaxDark) syntaxDark.disabled = true;
+        if (syntaxLight) syntaxLight.disabled = false;
+      } else {
+        if (syntaxDark) syntaxDark.disabled = false;
+        if (syntaxLight) syntaxLight.disabled = true;
+      }
+    });
+
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+  })();
+</script>
+
+
+
+
+<link rel="stylesheet" href="/css/bundle.min.02b13456d30075fe988a6f159f849e84734a9eb6b4e46325cb891138e325f01b.css">
+
+
+
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+
+
+<link rel="icon" type="image/png" href="/favicon.png">
+
+
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+
+
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png">
+<link rel="manifest" href="/site.webmanifest">
+
+
+<link rel="stylesheet" href="/css/custom.min.092fd0e10bd929193375175814f92355ea455d459c94953904cc872bc6cfb110.css">
+
+
+
+
+  
+
+
+
+
+  </head>
+  <body class="flex flex-col min-h-screen">
+    <a href="#main-content" class="skip-to-main" aria-label="跳转到主内容"
+      >跳转到主内容</a
+    >
+    <header class="sticky-header">
+      <div class="header-container">
+        <nav class="header-nav" role="navigation" aria-label="Main navigation">
+  <div class="header-content">
+    <div class="header-logo">
+      <a href="/" class="logo-link" aria-label="Home - Bence Blog">
+        Bence Blog
+      </a>
+    </div>
+
+    
+    <button 
+      id="mobile-menu-toggle" 
+      class="mobile-menu-toggle" 
+      aria-label="切换菜单" 
+      aria-expanded="false"
+      type="button">
+      <span class="hamburger-icon">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </span>
+    </button>
+
+    <div class="header-menu">
+      <ul class="menu-list">
+  
+    <li class="menu-item">
+      <a
+        href="/"
+        class="menu-link ">
+        首页
+      </a>
+    </li>
+  
+    <li class="menu-item">
+      <a
+        href="/posts/"
+        class="menu-link ">
+        文章
+      </a>
+    </li>
+  
+    <li class="menu-item">
+      <a
+        href="/tags/"
+        class="menu-link ">
+        标签
+      </a>
+    </li>
+  
+    <li class="menu-item">
+      <a
+        href="/about/"
+        class="menu-link ">
+        关于
+      </a>
+    </li>
+  
+</ul>
+
+
+      <button id="search-toggle" class="search-toggle" aria-label="搜索" type="button">
+        <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+        </svg>
+      </button>
+
+      
+  
+  
+  
+    <div class="language-switcher">
+      <button
+        class="language-switcher-toggle"
+        type="button"
+        aria-label="语言"
+        aria-expanded="false"
+        aria-haspopup="true">
+        <svg class="language-switcher-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"></path>
+        </svg>
+        <span class="language-switcher-label">语言</span>
+      </button>
+      <div class="language-switcher-dropdown" aria-hidden="true">
+        <ul class="language-switcher-list" role="listbox">
+          
+            
+              <li role="option">
+                <a href="/en/posts/github-actions-deploy/" class="language-switcher-link" hreflang="en">
+                  English
+                </a>
+              </li>
+            
+          
+        </ul>
+      </div>
+    </div>
+  
+
+
+
+      <button id="theme-toggle" class="theme-toggle" aria-label="切换主题" type="button">
+  <svg class="icon-sun" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+    <path
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+  </svg>
+  <svg class="icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+    <path
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+  </svg>
+</button>
+
+    </div>
+  </div>
+</nav>
+
+      </div>
+      <div class="reading-progress-bar" aria-hidden="true"></div>
+    </header>
+
+    <main id="main-content" class="flex-1" role="main">
+      
+  <div class="single-post-wrapper">
+    <article class="single-post">
+      
+
+
+
+
+
+
+
+      <header class="post-header">
+        
+
+<nav aria-label="breadcrumb" class="breadcrumb-nav">
+  <ol class="breadcrumb-list" itemscope itemtype="https://schema.org/BreadcrumbList">
+    <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+      <a href="/" itemprop="item"><span itemprop="name">首页</span></a>
+      <meta itemprop="position" content="1" />
+      <span aria-hidden="true" class="breadcrumb-sep">›</span>
+    </li>
+    
+    <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+      <a href="/posts/" itemprop="item"><span itemprop="name">文章</span></a>
+      <meta itemprop="position" content="2" />
+      <span aria-hidden="true" class="breadcrumb-sep">›</span>
+    </li>
+    
+    <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+      <span itemprop="name" class="breadcrumb-current">GitHub 免费部署静态博客之自动部署</span>
+      <meta itemprop="position" content="3" />
+    </li>
+  </ol>
+</nav>
+
+
+        <h1 class="post-title-main">GitHub 免费部署静态博客之自动部署</h1>
+
+        
+          <p class="post-description-main">使用 Hugo &#43; GitHub Actions 自动构建部署静态博客到 GitHub Pages</p>
+        
+
+        <div class="post-meta">
+  <div class="post-meta-info">
+    <time datetime="2026-06-03T00:00:00&#43;08:00" class="post-date">
+      <svg class="meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+      </svg>
+      2026年6月3日
+    </time>
+
+    <span class="meta-separator">•</span>
+
+    
+      <span class="post-word-count">
+        <svg class="meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+        </svg>
+        294 字
+      </span>
+    
+
+    
+      <span class="meta-separator">•</span>
+      <span class="post-reading-time">
+        <svg class="meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+        2 分钟
+      </span>
+    
+  </div>
+
+  
+    <div class="post-tags">
+      
+        <a href="/tags/%E6%95%99%E7%A8%8B" class="post-tag">教程</a>
+      
+        <a href="/tags/hugo" class="post-tag">Hugo</a>
+      
+        <a href="/tags/github" class="post-tag">GitHub</a>
+      
+    </div>
+  
+</div>
+
+      </header>
+
+      <div class="post-content-main">
+        <h2 id="前言">前言</h2>
+<p>使用 Hugo + Mana 主题做静态网站博客，上传到公网，无需服务器搭建自己的博客，方便无论何时何地只要有网就能更新。</p>
+<p>主要原理：GitHub 新建一个<strong>私有仓库</strong>存放源码，利用 <strong>Actions</strong> 自动构建静态网站，推送 <code>public</code> 文件夹到<strong>公有仓库</strong>。众所周知，本地 push 静态网站到任意公共服务器，别人就能浏览我们的网站。但前提是静态网站如何生成？我们暂且不考虑如何搭建静态网站，因为构建静态网站的工具太多了，不用工具手搓 <code>.html</code> 文件也行。所以这里主要是记录我自己的搭建过程。</p>
+<blockquote>
+<p><strong>参考视频：</strong> <a href="https://www.bilibili.com/video/BV1bovfeaEtQ?t=0.0">B站教程</a></p>
+<p><strong>参考文章：</strong> <a href="https://letere-gzj.github.io/hugo-stack/p/hugo/custom-blog/#2-%E6%90%AD%E5%BB%BA%E5%8D%9A%E5%AE%A2">使用 GitHub Actions 部署 Hugo 博客</a></p>
+</blockquote>
+<hr>
+<h2 id="1-准备工作">1. 准备工作</h2>
+<ul>
+<li>已安装 <strong>Git</strong>（用于推送到 GitHub 仓库）</li>
+<li><strong>Hugo</strong> 静态网站项目（需设置为公有仓库域名或自定义域名）</li>
+</ul>
+<hr>
+<h2 id="2-部署步骤">2. 部署步骤</h2>
+<h3 id="21-创建私有仓库">2.1 创建私有仓库</h3>
+<p>命名为 <code>hugo-site</code>（或任意名称）。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">git add .
+</span></span><span class="line"><span class="cl">git commit -m <span class="s2">&#34;初始提交&#34;</span>
+</span></span><span class="line"><span class="cl">git push
+</span></span></code></pre></div><p>推送整个源代码到私有仓库。</p>
+<p><img alt="推送代码" src="https://images.018111.xyz/2026/06/piclist-clipboard-images/20260602233207490.webp"></p>
+<p>推送完成后，私有仓库显示源代码项目。</p>
+<h3 id="22-创建公有仓库">2.2 创建公有仓库</h3>
+<p>命名为 <code>hugo-public</code>。</p>
+<p><img alt="创建公有仓库" src="https://images.018111.xyz/2026/06/piclist-clipboard-images/20260602234944412.webp"></p>
+<h3 id="23-创建-token">2.3 创建 Token</h3>
+<p>点击头像 → <strong>Settings</strong> → <strong>Developer Settings</strong> → <strong>Personal access tokens</strong> → <strong>Tokens (classic)</strong> → <strong>Generate new token (classic)</strong></p>
+<p><img alt="创建 Token" src="https://images.018111.xyz/2026/06/piclist-clipboard-images/20260602235818376.webp"></p>
+<ul>
+<li><strong>Note</strong> 命名：<code>hugo-auto-deploy</code></li>
+<li>勾选 <code>repo</code> 权限</li>
+<li>点击 <strong>Generate token</strong></li>
+</ul>
+<p><img alt="Token 设置" src="https://images.018111.xyz/2026/06/piclist-clipboard-images/20260603000024781.webp"></p>
+<blockquote>
+<p>⚠️ <strong>重点：保存 token 字符串！它只会显示一次。</strong></p>
+</blockquote>
+<h3 id="24-私有仓库创建-token-变量">2.4 私有仓库创建 Token 变量</h3>
+<p>回到私有仓库 <code>hugo-site</code> → <strong>Settings</strong> → <strong>Secrets and variables</strong> → <strong>Actions</strong> → <strong>New repository secret</strong></p>
+<ul>
+<li><strong>Name:</strong> <code>HUGO_TOKEN</code></li>
+<li><strong>Value:</strong> 粘贴刚才保存的 token</li>
+</ul>
+<p><img alt="创建变量" src="https://images.018111.xyz/2026/06/piclist-clipboard-images/20260603001248307.webp"></p>
+<p>到此，已设置：</p>
+<table>
+  <thead>
+      <tr>
+          <th>项目</th>
+          <th>说明</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>私有仓库</td>
+          <td><code>hugo-site</code>（存放源码）</td>
+      </tr>
+      <tr>
+          <td>公有仓库</td>
+          <td><code>hugo-public</code>（存放构建后的静态文件）</td>
+      </tr>
+      <tr>
+          <td>Token 变量</td>
+          <td><code>HUGO_TOKEN</code>（写入公有仓库的权限）</td>
+      </tr>
+  </tbody>
+</table>
+<blockquote>
+<p>默认 Hugo 静态网站域名已设置为 <code>https://{GitHub用户名}.github.io/hugo-public/</code></p>
+</blockquote>
+<hr>
+<h2 id="3-设置-actions">3. 设置 Actions</h2>
+<p>目的：每次 push 到私有仓库，都自动构建生成 <code>public</code> 文件夹并推送到公有仓库。</p>
+<p>在 Hugo 项目内新建文件 <code>.github/workflows/hugo_deploy.yaml</code>：</p>
+<p><img alt="创建工作流" src="https://images.018111.xyz/2026/06/piclist-clipboard-images/20260603002918933.webp"></p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">deploy</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="c"># 代码提交到 main 分支时触发 GitHub Action</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">on</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">push</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">branches</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="l">main</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">jobs</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">deploy</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">runs-on</span><span class="p">:</span><span class="w"> </span><span class="l">ubuntu-24.04</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">steps</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">Checkout</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l">actions/checkout@v4</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">with</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">          </span><span class="nt">fetch-depth</span><span class="p">:</span><span class="w"> </span><span class="m">0</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">Setup Hugo</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l">peaceiris/actions-hugo@v3</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">with</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">          </span><span class="nt">hugo-version</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;0.139.2&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">          </span><span class="nt">extended</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">Build Web</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l">hugo -D</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">Deploy Web</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l">peaceiris/actions-gh-pages@v4</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">with</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">          </span><span class="nt">PERSONAL_TOKEN</span><span class="p">:</span><span class="w"> </span><span class="l">${{ secrets.HUGO_TOKEN }}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">          </span><span class="nt">EXTERNAL_REPOSITORY</span><span class="p">:</span><span class="w"> </span><span class="l">你的用户名/你的公有仓库名</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">          </span><span class="nt">PUBLISH_BRANCH</span><span class="p">:</span><span class="w"> </span><span class="l">main</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">          </span><span class="nt">PUBLISH_DIR</span><span class="p">:</span><span class="w"> </span><span class="l">./public</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">          </span><span class="nt">commit_message</span><span class="p">:</span><span class="w"> </span><span class="l">auto deploy</span><span class="w">
+</span></span></span></code></pre></div><p>只需修改底部两行：</p>
+<ul>
+<li><code>EXTERNAL_REPOSITORY</code>：改为你的用户名和公有仓库名</li>
+<li><code>secrets.</code> 后的变量名：改为你设置的名称（如 <code>HUGO_TOKEN</code>）</li>
+</ul>
+<p><img alt="修改配置" src="https://images.018111.xyz/2026/06/piclist-clipboard-images/20260603003552256.webp"></p>
+<p>然后重新 push 到私有仓库。</p>
+<h3 id="验证是否成功">验证是否成功</h3>
+<p><strong>方法一：</strong> 查看私有仓库的 <strong>Actions</strong> 标签页，显示绿色勾即成功。</p>
+<p><img alt="Actions 成功" src="https://images.018111.xyz/2026/06/piclist-clipboard-images/20260603003942520.webp"></p>
+<p><strong>方法二：</strong> 刷新公有仓库，查看是否有文件被推送过来。</p>
+<p><img alt="公有仓库有文件" src="https://images.018111.xyz/2026/06/piclist-clipboard-images/20260603004340225.webp"></p>
+<hr>
+<h2 id="4-创建-pages">4. 创建 Pages</h2>
+<p>在公有仓库 <code>hugo-public</code> 中启用 GitHub Pages：</p>
+<p><img alt="启用 Pages" src="https://images.018111.xyz/2026/06/piclist-clipboard-images/20260603004600667.webp"></p>
+<ul>
+<li><strong>Source:</strong> <code>Deploy from a branch</code></li>
+<li><strong>Branch:</strong> <code>main</code> → <code>/ (root)</code></li>
+</ul>
+<p>设置完成后，页面会显示：</p>
+<blockquote>
+<p><strong>Your site live at</strong> <code>https://{你的用户名}.github.io/hugo-public/</code></p>
+</blockquote>
+<p>打开这个网址，就能浏览你的博客了！</p>
+<hr>
+<h2 id="5-自定义域名可选">5. 自定义域名（可选）</h2>
+<p>如果你想绑定自己的域名：</p>
+<ol>
+<li>在 Pages 设置页的 <strong>Custom domain</strong> 输入你的域名 → <strong>Save</strong></li>
+<li>在你的域名 DNS 管理后台添加解析记录：</li>
+</ol>
+<table>
+  <thead>
+      <tr>
+          <th>记录类型</th>
+          <th>主机记录</th>
+          <th>值</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>A</code></td>
+          <td><code>@</code></td>
+          <td><code>185.199.108.153</code></td>
+      </tr>
+      <tr>
+          <td><code>A</code></td>
+          <td><code>@</code></td>
+          <td><code>185.199.109.153</code></td>
+      </tr>
+      <tr>
+          <td><code>A</code></td>
+          <td><code>@</code></td>
+          <td><code>185.199.110.153</code></td>
+      </tr>
+      <tr>
+          <td><code>A</code></td>
+          <td><code>@</code></td>
+          <td><code>185.199.111.153</code></td>
+      </tr>
+      <tr>
+          <td><code>CNAME</code></td>
+          <td><code>www</code></td>
+          <td><code>你的用户名.github.io</code></td>
+      </tr>
+  </tbody>
+</table>
+<blockquote>
+<p>GitHub 会自动申请 HTTPS 证书，等待几分钟即可生效。</p>
+</blockquote>
+<hr>
+<h2 id="6-总结与注意事项">6. 总结与注意事项</h2>
+<ol>
+<li><strong>域名设置</strong>：项目需要提前设置好 <code>baseURL</code> 为公有仓库网址（或自定义域名）</li>
+<li><strong>Token 保存</strong>：Token 只显示一次，务必复制保存；如果丢失可以重新生成</li>
+<li><strong>Action 更新</strong>：YAML 文件配置可能会随官方更新而变更，留意 GitHub 官方提醒并及时修改</li>
+<li><strong>触发分支</strong>：确保 YAML 中的分支名（<code>branches</code>）与你的仓库默认分支一致（<code>main</code> 或 <code>master</code>）</li>
+</ol>
+
+      </div>
+
+      
+        <footer class="post-footer">
+          <div class="post-tags-footer">
+            <span class="tags-label">标签:</span>
+            
+              <a href="/tags/%E6%95%99%E7%A8%8B" class="post-tag">教程</a>
+            
+              <a href="/tags/hugo" class="post-tag">Hugo</a>
+            
+              <a href="/tags/github" class="post-tag">GitHub</a>
+            
+          </div>
+        </footer>
+      
+
+      
+
+
+
+
+      <nav class="post-navigation" aria-label="Post navigation">
+        
+          <a
+            href="/posts/blog-launch/"
+            class="nav-link nav-prev"
+            aria-label="Previous post: 博客开张！打工牛马人的星期二">
+            <span class="nav-label">上一篇</span>
+            <span class="nav-title">博客开张！打工牛马人的星期二</span>
+          </a>
+        
+
+        
+      </nav>
+    </article>
+
+    
+  <aside class="post-toc" id="post-toc" aria-label="目录">
+    <button
+      class="toc-toggle"
+      id="toc-toggle"
+      aria-expanded="true"
+      aria-controls="toc-content"
+      aria-label="切换目录">
+      <svg
+        class="toc-burger-icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+      <span class="toc-toggle-text">目录</span>
+      <svg
+        class="toc-chevron-icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true">
+        <polyline points="6 9 12 15 18 9"></polyline>
+      </svg>
+    </button>
+    <div class="toc-content" id="toc-content">
+      <nav class="toc-nav" aria-label="目录">
+        <nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li><a href="#前言">前言</a></li>
+        <li><a href="#1-准备工作">1. 准备工作</a></li>
+        <li><a href="#2-部署步骤">2. 部署步骤</a>
+          <ul>
+            <li><a href="#21-创建私有仓库">2.1 创建私有仓库</a></li>
+            <li><a href="#22-创建公有仓库">2.2 创建公有仓库</a></li>
+            <li><a href="#23-创建-token">2.3 创建 Token</a></li>
+            <li><a href="#24-私有仓库创建-token-变量">2.4 私有仓库创建 Token 变量</a></li>
+          </ul>
+        </li>
+        <li><a href="#3-设置-actions">3. 设置 Actions</a>
+          <ul>
+            <li><a href="#验证是否成功">验证是否成功</a></li>
+          </ul>
+        </li>
+        <li><a href="#4-创建-pages">4. 创建 Pages</a></li>
+        <li><a href="#5-自定义域名可选">5. 自定义域名（可选）</a></li>
+        <li><a href="#6-总结与注意事项">6. 总结与注意事项</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+      </nav>
+    </div>
+  </aside>
+
+
+  </div>
+
+    </main>
+
+    <footer>
+      <footer class="site-footer">
+  <div class="footer-content">
+    <p class="footer-text">
+      &copy;
+      
+      2026-2026
+      
+      Bence.
+      
+        Made with ❤ and Hugo
+      
+    </p>
+    <div class="footer-links">
+      <a href="/privacy-policy/">Privacy Policy</a>
+      <span class="footer-links-sep">•</span>
+      <a href="/cookie-policy/">Cookie Policy</a>
+      <span class="footer-links-sep">•</span>
+      <a href="/terms-conditions/">Terms and Conditions</a>
+    </div>
+    
+      <div class="footer-social">
+        <div class="social-links">
+  
+
+  
+
+  
+
+  
+
+  
+    <a href="mailto:benceintl@gmail.com" class="social-link" aria-label="Email">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+      </svg>
+    </a>
+  
+  
+</div>
+
+      </div>
+    
+  </div>
+</footer>
+
+    </footer>
+
+    <div id="search-modal" class="search-modal" aria-hidden="true" role="dialog" aria-label="搜索" data-no-results="未找到结果">
+  <div class="search-modal-backdrop" id="search-modal-backdrop"></div>
+  <div class="search-modal-container">
+    <div class="search-input-wrapper">
+      <svg class="search-input-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+      </svg>
+      <input
+        type="search"
+        id="search-input"
+        class="search-input"
+        placeholder="搜索..."
+        autocomplete="off"
+        aria-label="搜索">
+      <button class="search-input-clear" id="search-input-clear" aria-label="清除搜索">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+        </svg>
+      </button>
+      <button class="search-modal-close" id="search-modal-close" aria-label="关闭搜索">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+
+    
+<div id="mobile-menu" class="mobile-menu" aria-hidden="true">
+  <div class="mobile-menu-overlay"></div>
+  <div class="mobile-menu-content">
+    <div class="mobile-menu-header">
+      <span class="mobile-menu-title">菜单</span>
+      <button
+        id="mobile-menu-close"
+        class="mobile-menu-close"
+        aria-label="关闭菜单"
+        type="button">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+    <nav class="mobile-menu-nav" role="navigation" aria-label="Mobile navigation">
+      <ul class="menu-list">
+  
+    <li class="menu-item">
+      <a
+        href="/"
+        class="menu-link ">
+        首页
+      </a>
+    </li>
+  
+    <li class="menu-item">
+      <a
+        href="/posts/"
+        class="menu-link ">
+        文章
+      </a>
+    </li>
+  
+    <li class="menu-item">
+      <a
+        href="/tags/"
+        class="menu-link ">
+        标签
+      </a>
+    </li>
+  
+    <li class="menu-item">
+      <a
+        href="/about/"
+        class="menu-link ">
+        关于
+      </a>
+    </li>
+  
+</ul>
+
+    </nav>
+    <div class="mobile-menu-footer">
+      <button id="mobile-search-toggle" class="mobile-search-toggle" aria-label="搜索" type="button">
+        <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+        </svg>
+        <span>搜索</span>
+      </button>
+      
+  
+  
+  
+    <div class="language-switcher">
+      <button
+        class="language-switcher-toggle"
+        type="button"
+        aria-label="语言"
+        aria-expanded="false"
+        aria-haspopup="true">
+        <svg class="language-switcher-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"></path>
+        </svg>
+        <span class="language-switcher-label">语言</span>
+      </button>
+      <div class="language-switcher-dropdown" aria-hidden="true">
+        <ul class="language-switcher-list" role="listbox">
+          
+            
+              <li role="option">
+                <a href="/en/posts/github-actions-deploy/" class="language-switcher-link" hreflang="en">
+                  English
+                </a>
+              </li>
+            
+          
+        </ul>
+      </div>
+    </div>
+  
+
+
+      <button class="theme-toggle" aria-label="切换主题" type="button">
+        <svg class="icon-sun" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+        </svg>
+        <svg class="icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+    
+  <script
+    data-name="BMC-Widget"
+    data-cfasync="false"
+    src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js"
+    data-id="benceintlk"
+    data-description="在 Buy me a coffee 上支持我！"
+    data-message=""
+    data-color="#3B82F6"
+    data-position="Right"
+    data-x_margin="18"
+    data-y_margin="18"></script>
+
+
+    <button id="scroll-to-top" class="scroll-to-top" aria-label="回到顶部" type="button">
+  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+    <path
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+  </svg>
+</button>
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="/js/main.min.785d205d557c1f3c5d119ca2dc59acaa8fcf72df77805f2697e4a7fc2d117731.js" defer></script>
+
+  </body>
+</html>

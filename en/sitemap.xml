@@ -2,6 +2,100 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://bence.us/en/</loc>
+    <lastmod>2026-06-03T00:00:00+08:00</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link
+               rel="alternate"
+               hreflang="zh"
+               href="https://bence.us/"/>
+    <xhtml:link
+               rel="alternate"
+               hreflang="en"
+               href="https://bence.us/en/"/>
+  </url>
+  <url>
+    <loc>https://bence.us/en/posts/github-actions-deploy/</loc>
+    <lastmod>2026-06-03T00:00:00+08:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link
+               rel="alternate"
+               hreflang="zh"
+               href="https://bence.us/posts/github-actions-deploy/"/>
+    <xhtml:link
+               rel="alternate"
+               hreflang="en"
+               href="https://bence.us/en/posts/github-actions-deploy/"/>
+  </url>
+  <url>
+    <loc>https://bence.us/en/tags/github/</loc>
+    <lastmod>2026-06-03T00:00:00+08:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link
+               rel="alternate"
+               hreflang="zh"
+               href="https://bence.us/tags/github/"/>
+    <xhtml:link
+               rel="alternate"
+               hreflang="en"
+               href="https://bence.us/en/tags/github/"/>
+  </url>
+  <url>
+    <loc>https://bence.us/en/tags/hugo/</loc>
+    <lastmod>2026-06-03T00:00:00+08:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link
+               rel="alternate"
+               hreflang="zh"
+               href="https://bence.us/tags/hugo/"/>
+    <xhtml:link
+               rel="alternate"
+               hreflang="en"
+               href="https://bence.us/en/tags/hugo/"/>
+  </url>
+  <url>
+    <loc>https://bence.us/en/posts/</loc>
+    <lastmod>2026-06-03T00:00:00+08:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link
+               rel="alternate"
+               hreflang="zh"
+               href="https://bence.us/posts/"/>
+    <xhtml:link
+               rel="alternate"
+               hreflang="en"
+               href="https://bence.us/en/posts/"/>
+  </url>
+  <url>
+    <loc>https://bence.us/en/tags/</loc>
+    <lastmod>2026-06-03T00:00:00+08:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link
+               rel="alternate"
+               hreflang="zh"
+               href="https://bence.us/tags/"/>
+    <xhtml:link
+               rel="alternate"
+               hreflang="en"
+               href="https://bence.us/en/tags/"/>
+  </url>
+  <url>
+    <loc>https://bence.us/en/tags/tutorial/</loc>
+    <lastmod>2026-06-03T00:00:00+08:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link
+               rel="alternate"
+               hreflang="en"
+               href="https://bence.us/en/tags/tutorial/"/>
+  </url>
+  <url>
     <loc>https://bence.us/en/about/</loc>
     <lastmod>2026-06-02T00:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
@@ -14,20 +108,6 @@
                rel="alternate"
                hreflang="en"
                href="https://bence.us/en/about/"/>
-  </url>
-  <url>
-    <loc>https://bence.us/en/</loc>
-    <lastmod>2026-06-02T00:00:00+00:00</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-    <xhtml:link
-               rel="alternate"
-               hreflang="zh"
-               href="https://bence.us/"/>
-    <xhtml:link
-               rel="alternate"
-               hreflang="en"
-               href="https://bence.us/en/"/>
   </url>
   <url>
     <loc>https://bence.us/en/posts/blog-launch/</loc>
@@ -56,34 +136,6 @@
                rel="alternate"
                hreflang="en"
                href="https://bence.us/en/posts/hello-world/"/>
-  </url>
-  <url>
-    <loc>https://bence.us/en/posts/</loc>
-    <lastmod>2026-06-02T00:00:00+00:00</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-    <xhtml:link
-               rel="alternate"
-               hreflang="zh"
-               href="https://bence.us/posts/"/>
-    <xhtml:link
-               rel="alternate"
-               hreflang="en"
-               href="https://bence.us/en/posts/"/>
-  </url>
-  <url>
-    <loc>https://bence.us/en/tags/</loc>
-    <lastmod>2026-06-02T00:00:00+00:00</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.3</priority>
-    <xhtml:link
-               rel="alternate"
-               hreflang="zh"
-               href="https://bence.us/tags/"/>
-    <xhtml:link
-               rel="alternate"
-               hreflang="en"
-               href="https://bence.us/en/tags/"/>
   </url>
   <url>
     <loc>https://bence.us/en/tags/%E9%9A%8F%E7%AC%94/</loc>

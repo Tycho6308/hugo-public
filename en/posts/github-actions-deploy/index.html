@@ -1,0 +1,983 @@
+<!doctype html>
+<html lang="en-US" class="h-full">
+  <head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="language" content="en-US">
+<meta name="theme-color" content="#3B82F6">
+<script>
+  
+  (function () {
+    const storedTheme = localStorage.getItem("theme");
+    const systemPrefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
+    const theme = storedTheme || (systemPrefersLight ? "light" : "dark");
+    document.documentElement.setAttribute("data-theme", theme);
+  })();
+  
+  (function(){var t=sessionStorage.getItem('mana_pt');if(t){document.documentElement.setAttribute('data-page-enter',t);sessionStorage.removeItem('mana_pt');}})();
+  
+  window.MANA_SEARCH_INDEX_URL = '\/en\/index.json';
+  
+  window.MANA_LANG_PREFIXES = ['zh','en'];
+</script>
+<title>Free Static Blog Deployment with GitHub Actions | Bence Blog</title>
+<meta
+  name="description"
+  content="
+    Auto-build and deploy Hugo blog to GitHub Pages with GitHub Actions
+  
+  ">
+
+
+  <meta name="keywords" content="tutorial, Hugo, GitHub">
+
+
+
+  <meta name="author" content="Bence">
+
+
+
+<link rel="canonical" href="https://bence.us/en/posts/github-actions-deploy/">
+
+
+<link rel="alternate" hreflang="zh-CN" href="https://bence.us/posts/github-actions-deploy/">
+<link rel="alternate" hreflang="en-US" href="https://bence.us/en/posts/github-actions-deploy/"><link rel="alternate" hreflang="x-default" href="https://bence.us/posts/github-actions-deploy/">
+    
+
+<meta name="robots" content="index, follow">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:title" content="Free Static Blog Deployment with GitHub Actions | Bence Blog">
+<meta property="og:description" content="Auto-build and deploy Hugo blog to GitHub Pages with GitHub Actions">
+<meta property="og:url" content="https://bence.us/en/posts/github-actions-deploy/">
+<meta property="og:site_name" content="Bence Blog"><meta property="article:published_time" content="2026-06-03T00:00:00&#43;08:00">
+  <meta
+    property="article:modified_time"
+    content="2026-06-03T00:00:00&#43;08:00"><meta property="article:section" content="tutorial"><meta property="article:tag" content="tutorial"><meta property="article:tag" content="Hugo"><meta property="article:tag" content="GitHub">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Static Blog Deployment with GitHub Actions | Bence Blog">
+<meta name="twitter:description" content="Auto-build and deploy Hugo blog to GitHub Pages with GitHub Actions">
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+  
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","email":"benceintl@gmail.com","name":"Bence"},"dateModified":"2026-06-03T00:00:00+08:00","datePublished":"2026-06-03T00:00:00+08:00","description":"Auto-build and deploy Hugo blog to GitHub Pages with GitHub Actions","headline":"Free Static Blog Deployment with GitHub Actions","inLanguage":"en-US","keywords":["tutorial","Hugo","GitHub"],"mainEntityOfPage":{"@id":"https://bence.us/en/posts/github-actions-deploy/","@type":"WebPage"},"publisher":{"@type":"Organization","name":"Bence Blog","url":"https://bence.us/"},"timeRequired":"PT3M","url":"https://bence.us/en/posts/github-actions-deploy/","wordCount":587}</script>
+
+
+
+  
+  
+  
+    
+  
+  
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://bence.us/en/","name":"Home","position":1},{"@type":"ListItem","item":"https://bence.us/en/posts/","name":"Posts","position":2},{"@type":"ListItem","item":"https://bence.us/en/posts/github-actions-deploy/","name":"Free Static Blog Deployment with GitHub Actions","position":3}]}</script>
+
+
+
+
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+  rel="stylesheet"
+  media="print"
+  onload="this.media='all'">
+<noscript>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+</noscript>
+
+<link rel="stylesheet" href="/css/theme.min.29a2f04a9f41258e6c40c77a2b2be43ac8a3a9805c65165860d8b8ec5c442050.css">
+
+
+  <link
+    rel="stylesheet"
+    href="/css/syntax-dark.min.b01037e5609e6260b74d6fcdd6d5131e8dcbc4d46d6ef4bfbe5a60bdfc1a9f30.css"
+    id="syntax-dark-theme"
+    class="syntax-theme">
+  <link
+    rel="stylesheet"
+    href="/css/syntax-light.min.9602bc2fcef52b4c62e05eae14b48ba428e114f116e993e504d83ed5a3aeda98.css"
+    id="syntax-light-theme"
+    class="syntax-theme"
+    disabled><script>
+  
+  (function () {
+    const storedTheme = localStorage.getItem("theme");
+    const systemPrefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
+    const theme = storedTheme || (systemPrefersLight ? "light" : "dark");
+
+    const syntaxDark = document.getElementById("syntax-dark-theme");
+    const syntaxLight = document.getElementById("syntax-light-theme");
+
+    if (theme === "light") {
+      if (syntaxDark) syntaxDark.disabled = true;
+      if (syntaxLight) syntaxLight.disabled = false;
+    } else {
+      if (syntaxDark) syntaxDark.disabled = false;
+      if (syntaxLight) syntaxLight.disabled = true;
+    }
+
+    
+    const observer = new MutationObserver(() => {
+      const currentTheme = document.documentElement.getAttribute("data-theme");
+      if (currentTheme === "light") {
+        if (syntaxDark) syntaxDark.disabled = true;
+        if (syntaxLight) syntaxLight.disabled = false;
+      } else {
+        if (syntaxDark) syntaxDark.disabled = false;
+        if (syntaxLight) syntaxLight.disabled = true;
+      }
+    });
+
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+  })();
+</script>
+
+
+
+
+<link rel="stylesheet" href="/css/bundle.min.02b13456d30075fe988a6f159f849e84734a9eb6b4e46325cb891138e325f01b.css">
+
+
+
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+
+
+<link rel="icon" type="image/png" href="/favicon.png">
+
+
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+
+
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png">
+<link rel="manifest" href="/site.webmanifest">
+
+
+<link rel="stylesheet" href="/css/custom.min.092fd0e10bd929193375175814f92355ea455d459c94953904cc872bc6cfb110.css">
+
+
+
+
+  
+
+
+
+
+  </head>
+  <body class="flex flex-col min-h-screen">
+    <a href="#main-content" class="skip-to-main" aria-label="Skip to main content"
+      >Skip to main content</a
+    >
+    <header class="sticky-header">
+      <div class="header-container">
+        <nav class="header-nav" role="navigation" aria-label="Main navigation">
+  <div class="header-content">
+    <div class="header-logo">
+      <a href="/en/" class="logo-link" aria-label="Home - Bence Blog">
+        Bence Blog
+      </a>
+    </div>
+
+    
+    <button 
+      id="mobile-menu-toggle" 
+      class="mobile-menu-toggle" 
+      aria-label="Toggle menu" 
+      aria-expanded="false"
+      type="button">
+      <span class="hamburger-icon">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </span>
+    </button>
+
+    <div class="header-menu">
+      <ul class="menu-list">
+  
+    <li class="menu-item">
+      <a
+        href="/en/"
+        class="menu-link ">
+        Home
+      </a>
+    </li>
+  
+    <li class="menu-item">
+      <a
+        href="/en/posts/"
+        class="menu-link ">
+        Posts
+      </a>
+    </li>
+  
+    <li class="menu-item">
+      <a
+        href="/en/tags/"
+        class="menu-link ">
+        Tags
+      </a>
+    </li>
+  
+    <li class="menu-item">
+      <a
+        href="/en/about/"
+        class="menu-link ">
+        About
+      </a>
+    </li>
+  
+</ul>
+
+
+      <button id="search-toggle" class="search-toggle" aria-label="Search" type="button">
+        <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+        </svg>
+      </button>
+
+      
+  
+  
+  
+    <div class="language-switcher">
+      <button
+        class="language-switcher-toggle"
+        type="button"
+        aria-label="Language"
+        aria-expanded="false"
+        aria-haspopup="true">
+        <svg class="language-switcher-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"></path>
+        </svg>
+        <span class="language-switcher-label">Language</span>
+      </button>
+      <div class="language-switcher-dropdown" aria-hidden="true">
+        <ul class="language-switcher-list" role="listbox">
+          
+            
+              <li role="option">
+                <a href="/posts/github-actions-deploy/" class="language-switcher-link" hreflang="zh">
+                  中文
+                </a>
+              </li>
+            
+          
+        </ul>
+      </div>
+    </div>
+  
+
+
+
+      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme" type="button">
+  <svg class="icon-sun" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+    <path
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+  </svg>
+  <svg class="icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+    <path
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+  </svg>
+</button>
+
+    </div>
+  </div>
+</nav>
+
+      </div>
+      <div class="reading-progress-bar" aria-hidden="true"></div>
+    </header>
+
+    <main id="main-content" class="flex-1" role="main">
+      
+  <div class="single-post-wrapper">
+    <article class="single-post">
+      
+
+
+
+
+
+
+
+      <header class="post-header">
+        
+
+<nav aria-label="breadcrumb" class="breadcrumb-nav">
+  <ol class="breadcrumb-list" itemscope itemtype="https://schema.org/BreadcrumbList">
+    <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+      <a href="/en/" itemprop="item"><span itemprop="name">Home</span></a>
+      <meta itemprop="position" content="1" />
+      <span aria-hidden="true" class="breadcrumb-sep">›</span>
+    </li>
+    
+    <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+      <a href="/en/posts/" itemprop="item"><span itemprop="name">Posts</span></a>
+      <meta itemprop="position" content="2" />
+      <span aria-hidden="true" class="breadcrumb-sep">›</span>
+    </li>
+    
+    <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+      <span itemprop="name" class="breadcrumb-current">Free Static Blog Deployment with GitHub Actions</span>
+      <meta itemprop="position" content="3" />
+    </li>
+  </ol>
+</nav>
+
+
+        <h1 class="post-title-main">Free Static Blog Deployment with GitHub Actions</h1>
+
+        
+          <p class="post-description-main">Auto-build and deploy Hugo blog to GitHub Pages with GitHub Actions</p>
+        
+
+        <div class="post-meta">
+  <div class="post-meta-info">
+    <time datetime="2026-06-03T00:00:00&#43;08:00" class="post-date">
+      <svg class="meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+      </svg>
+      June 3, 2026
+    </time>
+
+    <span class="meta-separator">•</span>
+
+    
+      <span class="post-word-count">
+        <svg class="meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+        </svg>
+        587 words
+      </span>
+    
+
+    
+      <span class="meta-separator">•</span>
+      <span class="post-reading-time">
+        <svg class="meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+        3 min
+      </span>
+    
+  </div>
+
+  
+    <div class="post-tags">
+      
+        <a href="/en/tags/tutorial" class="post-tag">tutorial</a>
+      
+        <a href="/en/tags/hugo" class="post-tag">Hugo</a>
+      
+        <a href="/en/tags/github" class="post-tag">GitHub</a>
+      
+    </div>
+  
+</div>
+
+      </header>
+
+      <div class="post-content-main">
+        <h2 id="introduction">Introduction</h2>
+<p>Building a static blog with Hugo and deploying it to the public web — no server required, update anytime, anywhere as long as you have internet access.</p>
+<p>The core idea: create a <strong>private repo</strong> on GitHub for source code, use <strong>GitHub Actions</strong> to auto-build the static site, and push the <code>public</code> folder to a <strong>public repo</strong>. Anyone can view your site once the static files are on a public server. This guide focuses on the deployment workflow rather than how to build a static site — there are many tools for that (or you can even write plain <code>.html</code>).</p>
+<blockquote>
+<p><strong>Reference Video:</strong> <a href="https://www.bilibili.com/video/BV1bovfeaEtQ?t=0.0">B站 Tutorial</a></p>
+<p><strong>Reference Article:</strong> <a href="https://letere-gzj.github.io/hugo-stack/p/hugo/custom-blog/#2-%E6%90%AD%E5%BB%BA%E5%8D%9A%E5%AE%A2">Deploy Hugo Blog with GitHub Actions</a></p>
+</blockquote>
+<hr>
+<h2 id="1-prerequisites">1. Prerequisites</h2>
+<ul>
+<li><strong>Git</strong> installed (for pushing to GitHub)</li>
+<li>A <strong>Hugo</strong> static site project (with <code>baseURL</code> set to your public repo URL or custom domain)</li>
+</ul>
+<hr>
+<h2 id="2-deployment-steps">2. Deployment Steps</h2>
+<h3 id="21-create-a-private-repo">2.1 Create a Private Repo</h3>
+<p>Name it <code>hugo-site</code> (or any name you prefer).</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">git add .
+</span></span><span class="line"><span class="cl">git commit -m <span class="s2">&#34;Initial commit&#34;</span>
+</span></span><span class="line"><span class="cl">git push
+</span></span></code></pre></div><p>Push all source code to the private repo.</p>
+<h3 id="22-create-a-public-repo">2.2 Create a Public Repo</h3>
+<p>Name it <code>hugo-public</code>.</p>
+<h3 id="23-create-a-token">2.3 Create a Token</h3>
+<p>Profile → <strong>Settings</strong> → <strong>Developer Settings</strong> → <strong>Personal access tokens</strong> → <strong>Tokens (classic)</strong> → <strong>Generate new token (classic)</strong></p>
+<ul>
+<li><strong>Note:</strong> <code>hugo-auto-deploy</code></li>
+<li>Scope: <code>repo</code></li>
+<li>Click <strong>Generate token</strong></li>
+</ul>
+<blockquote>
+<p>⚠️ <strong>Save the token string! It will only be shown once.</strong></p>
+</blockquote>
+<h3 id="24-add-token-secret-to-private-repo">2.4 Add Token Secret to Private Repo</h3>
+<p>Go to your private repo <code>hugo-site</code> → <strong>Settings</strong> → <strong>Secrets and variables</strong> → <strong>Actions</strong> → <strong>New repository secret</strong></p>
+<ul>
+<li><strong>Name:</strong> <code>HUGO_TOKEN</code></li>
+<li><strong>Value:</strong> Paste the token</li>
+</ul>
+<p>Summary of setup:</p>
+<table>
+  <thead>
+      <tr>
+          <th>Item</th>
+          <th>Description</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Private repo</td>
+          <td><code>hugo-site</code> (source code)</td>
+      </tr>
+      <tr>
+          <td>Public repo</td>
+          <td><code>hugo-public</code> (built static files)</td>
+      </tr>
+      <tr>
+          <td>Token secret</td>
+          <td><code>HUGO_TOKEN</code> (write access to public repo)</td>
+      </tr>
+  </tbody>
+</table>
+<blockquote>
+<p>Default site URL: <code>https://{your-username}.github.io/hugo-public/</code></p>
+</blockquote>
+<hr>
+<h2 id="3-configure-actions">3. Configure Actions</h2>
+<p>The goal: every time you push to the private repo, GitHub Actions builds the site and pushes the <code>public</code> folder to the public repo.</p>
+<p>Create <code>.github/workflows/hugo_deploy.yaml</code> in your Hugo project:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">deploy</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">on</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">push</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">branches</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="l">main</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">jobs</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">deploy</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">runs-on</span><span class="p">:</span><span class="w"> </span><span class="l">ubuntu-24.04</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">steps</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">Checkout</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l">actions/checkout@v4</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">with</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">          </span><span class="nt">fetch-depth</span><span class="p">:</span><span class="w"> </span><span class="m">0</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">Setup Hugo</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l">peaceiris/actions-hugo@v3</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">with</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">          </span><span class="nt">hugo-version</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;0.139.2&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">          </span><span class="nt">extended</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">Build Web</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l">hugo -D</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">Deploy Web</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l">peaceiris/actions-gh-pages@v4</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">with</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">          </span><span class="nt">PERSONAL_TOKEN</span><span class="p">:</span><span class="w"> </span><span class="l">${{ secrets.HUGO_TOKEN }}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">          </span><span class="nt">EXTERNAL_REPOSITORY</span><span class="p">:</span><span class="w"> </span><span class="l">your-username/your-public-repo</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">          </span><span class="nt">PUBLISH_BRANCH</span><span class="p">:</span><span class="w"> </span><span class="l">main</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">          </span><span class="nt">PUBLISH_DIR</span><span class="p">:</span><span class="w"> </span><span class="l">./public</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">          </span><span class="nt">commit_message</span><span class="p">:</span><span class="w"> </span><span class="l">auto deploy</span><span class="w">
+</span></span></span></code></pre></div><p>Modify the last two lines:</p>
+<ul>
+<li><code>EXTERNAL_REPOSITORY</code>: your username and public repo name</li>
+<li><code>secrets.</code> variable name: match what you set (e.g., <code>HUGO_TOKEN</code>)</li>
+</ul>
+<p>Then push to the private repo.</p>
+<h3 id="verify-success">Verify Success</h3>
+<p><strong>Method 1:</strong> Check the <strong>Actions</strong> tab — a green checkmark means success.</p>
+<p><strong>Method 2:</strong> Refresh the public repo to see if files have been pushed.</p>
+<hr>
+<h2 id="4-enable-github-pages">4. Enable GitHub Pages</h2>
+<p>In your public repo <code>hugo-public</code> → <strong>Settings</strong> → <strong>Pages</strong>:</p>
+<ul>
+<li><strong>Source:</strong> <code>Deploy from a branch</code></li>
+<li><strong>Branch:</strong> <code>main</code> → <code>/ (root)</code></li>
+</ul>
+<p>Once set, you&rsquo;ll see:</p>
+<blockquote>
+<p><strong>Your site live at</strong> <code>https://{your-username}.github.io/hugo-public/</code></p>
+</blockquote>
+<p>Open that URL — your blog is live!</p>
+<hr>
+<h2 id="5-custom-domain-optional">5. Custom Domain (Optional)</h2>
+<p>To use your own domain:</p>
+<ol>
+<li>In Pages settings, enter your domain under <strong>Custom domain</strong> → <strong>Save</strong></li>
+<li>Add DNS records at your domain provider:</li>
+</ol>
+<table>
+  <thead>
+      <tr>
+          <th>Type</th>
+          <th>Name</th>
+          <th>Value</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>A</code></td>
+          <td><code>@</code></td>
+          <td><code>185.199.108.153</code></td>
+      </tr>
+      <tr>
+          <td><code>A</code></td>
+          <td><code>@</code></td>
+          <td><code>185.199.109.153</code></td>
+      </tr>
+      <tr>
+          <td><code>A</code></td>
+          <td><code>@</code></td>
+          <td><code>185.199.110.153</code></td>
+      </tr>
+      <tr>
+          <td><code>A</code></td>
+          <td><code>@</code></td>
+          <td><code>185.199.111.153</code></td>
+      </tr>
+      <tr>
+          <td><code>CNAME</code></td>
+          <td><code>www</code></td>
+          <td><code>your-username.github.io</code></td>
+      </tr>
+  </tbody>
+</table>
+<blockquote>
+<p>GitHub will automatically provision an HTTPS certificate. It may take a few minutes.</p>
+</blockquote>
+<hr>
+<h2 id="6-summary--tips">6. Summary &amp; Tips</h2>
+<ol>
+<li><strong>Domain setting</strong>: Make sure <code>baseURL</code> in your Hugo config matches your public repo URL or custom domain</li>
+<li><strong>Save your token</strong>: It&rsquo;s only shown once. If lost, you can regenerate it</li>
+<li><strong>Action updates</strong>: YAML configurations may change with official updates — keep an eye on GitHub announcements</li>
+<li><strong>Branch name</strong>: Ensure the <code>branches</code> field in your YAML matches your repo&rsquo;s default branch (<code>main</code> or <code>master</code>)</li>
+</ol>
+
+      </div>
+
+      
+        <footer class="post-footer">
+          <div class="post-tags-footer">
+            <span class="tags-label">Tags:</span>
+            
+              <a href="/en/tags/tutorial" class="post-tag">tutorial</a>
+            
+              <a href="/en/tags/hugo" class="post-tag">Hugo</a>
+            
+              <a href="/en/tags/github" class="post-tag">GitHub</a>
+            
+          </div>
+        </footer>
+      
+
+      
+
+
+
+
+      <nav class="post-navigation" aria-label="Post navigation">
+        
+          <a
+            href="/en/posts/blog-launch/"
+            class="nav-link nav-prev"
+            aria-label="Previous post: Blog Launch! A Working Tuesday">
+            <span class="nav-label">Previous</span>
+            <span class="nav-title">Blog Launch! A Working Tuesday</span>
+          </a>
+        
+
+        
+      </nav>
+    </article>
+
+    
+  <aside class="post-toc" id="post-toc" aria-label="Table of Contents">
+    <button
+      class="toc-toggle"
+      id="toc-toggle"
+      aria-expanded="true"
+      aria-controls="toc-content"
+      aria-label="Toggle table of contents">
+      <svg
+        class="toc-burger-icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+      <span class="toc-toggle-text">Table of Contents</span>
+      <svg
+        class="toc-chevron-icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true">
+        <polyline points="6 9 12 15 18 9"></polyline>
+      </svg>
+    </button>
+    <div class="toc-content" id="toc-content">
+      <nav class="toc-nav" aria-label="Table of Contents">
+        <nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li><a href="#introduction">Introduction</a></li>
+        <li><a href="#1-prerequisites">1. Prerequisites</a></li>
+        <li><a href="#2-deployment-steps">2. Deployment Steps</a>
+          <ul>
+            <li><a href="#21-create-a-private-repo">2.1 Create a Private Repo</a></li>
+            <li><a href="#22-create-a-public-repo">2.2 Create a Public Repo</a></li>
+            <li><a href="#23-create-a-token">2.3 Create a Token</a></li>
+            <li><a href="#24-add-token-secret-to-private-repo">2.4 Add Token Secret to Private Repo</a></li>
+          </ul>
+        </li>
+        <li><a href="#3-configure-actions">3. Configure Actions</a>
+          <ul>
+            <li><a href="#verify-success">Verify Success</a></li>
+          </ul>
+        </li>
+        <li><a href="#4-enable-github-pages">4. Enable GitHub Pages</a></li>
+        <li><a href="#5-custom-domain-optional">5. Custom Domain (Optional)</a></li>
+        <li><a href="#6-summary--tips">6. Summary &amp; Tips</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+      </nav>
+    </div>
+  </aside>
+
+
+  </div>
+
+    </main>
+
+    <footer>
+      <footer class="site-footer">
+  <div class="footer-content">
+    <p class="footer-text">
+      &copy;
+      
+      2026-2026
+      
+      Bence.
+      
+        Made with ❤ and Hugo
+      
+    </p>
+    <div class="footer-links">
+      <a href="/en/privacy-policy/">Privacy Policy</a>
+      <span class="footer-links-sep">•</span>
+      <a href="/en/cookie-policy/">Cookie Policy</a>
+      <span class="footer-links-sep">•</span>
+      <a href="/en/terms-conditions/">Terms and Conditions</a>
+    </div>
+    
+      <div class="footer-social">
+        <div class="social-links">
+  
+
+  
+
+  
+
+  
+
+  
+    <a href="mailto:benceintl@gmail.com" class="social-link" aria-label="Email">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+      </svg>
+    </a>
+  
+  
+</div>
+
+      </div>
+    
+  </div>
+</footer>
+
+    </footer>
+
+    <div id="search-modal" class="search-modal" aria-hidden="true" role="dialog" aria-label="Search" data-no-results="No results found">
+  <div class="search-modal-backdrop" id="search-modal-backdrop"></div>
+  <div class="search-modal-container">
+    <div class="search-input-wrapper">
+      <svg class="search-input-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+      </svg>
+      <input
+        type="search"
+        id="search-input"
+        class="search-input"
+        placeholder="Search..."
+        autocomplete="off"
+        aria-label="Search">
+      <button class="search-input-clear" id="search-input-clear" aria-label="Clear search">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+        </svg>
+      </button>
+      <button class="search-modal-close" id="search-modal-close" aria-label="Close search">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+
+    
+<div id="mobile-menu" class="mobile-menu" aria-hidden="true">
+  <div class="mobile-menu-overlay"></div>
+  <div class="mobile-menu-content">
+    <div class="mobile-menu-header">
+      <span class="mobile-menu-title">Menu</span>
+      <button
+        id="mobile-menu-close"
+        class="mobile-menu-close"
+        aria-label="Close menu"
+        type="button">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+    <nav class="mobile-menu-nav" role="navigation" aria-label="Mobile navigation">
+      <ul class="menu-list">
+  
+    <li class="menu-item">
+      <a
+        href="/en/"
+        class="menu-link ">
+        Home
+      </a>
+    </li>
+  
+    <li class="menu-item">
+      <a
+        href="/en/posts/"
+        class="menu-link ">
+        Posts
+      </a>
+    </li>
+  
+    <li class="menu-item">
+      <a
+        href="/en/tags/"
+        class="menu-link ">
+        Tags
+      </a>
+    </li>
+  
+    <li class="menu-item">
+      <a
+        href="/en/about/"
+        class="menu-link ">
+        About
+      </a>
+    </li>
+  
+</ul>
+
+    </nav>
+    <div class="mobile-menu-footer">
+      <button id="mobile-search-toggle" class="mobile-search-toggle" aria-label="Search" type="button">
+        <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+        </svg>
+        <span>Search</span>
+      </button>
+      
+  
+  
+  
+    <div class="language-switcher">
+      <button
+        class="language-switcher-toggle"
+        type="button"
+        aria-label="Language"
+        aria-expanded="false"
+        aria-haspopup="true">
+        <svg class="language-switcher-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"></path>
+        </svg>
+        <span class="language-switcher-label">Language</span>
+      </button>
+      <div class="language-switcher-dropdown" aria-hidden="true">
+        <ul class="language-switcher-list" role="listbox">
+          
+            
+              <li role="option">
+                <a href="/posts/github-actions-deploy/" class="language-switcher-link" hreflang="zh">
+                  中文
+                </a>
+              </li>
+            
+          
+        </ul>
+      </div>
+    </div>
+  
+
+
+      <button class="theme-toggle" aria-label="Toggle theme" type="button">
+        <svg class="icon-sun" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+        </svg>
+        <svg class="icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+    
+  <script
+    data-name="BMC-Widget"
+    data-cfasync="false"
+    src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js"
+    data-id="benceintlk"
+    data-description="Support me on Buy me a coffee!"
+    data-message=""
+    data-color="#3B82F6"
+    data-position="Right"
+    data-x_margin="18"
+    data-y_margin="18"></script>
+
+
+    <button id="scroll-to-top" class="scroll-to-top" aria-label="Scroll to top" type="button">
+  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+    <path
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+  </svg>
+</button>
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="/js/main.min.785d205d557c1f3c5d119ca2dc59acaa8fcf72df77805f2697e4a7fc2d117731.js" defer></script>
+
+  </body>
+</html>

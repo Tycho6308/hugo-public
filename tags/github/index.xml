@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>GitHub on Bence Blog</title>
+    <link>https://bence.us/tags/github/</link>
+    <description>Recent content in GitHub on Bence Blog</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Wed, 03 Jun 2026 00:00:00 +0800</lastBuildDate>
+    <atom:link href="https://bence.us/tags/github/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>GitHub 免费部署静态博客之自动部署</title>
+      <link>https://bence.us/posts/github-actions-deploy/</link>
+      <pubDate>Wed, 03 Jun 2026 00:00:00 +0800</pubDate>
+      <guid>https://bence.us/posts/github-actions-deploy/</guid>
+      <description>&lt;h2 id=&#34;前言&#34;&gt;前言&lt;/h2&gt;&#xA;&lt;p&gt;使用 Hugo + Mana 主题做静态网站博客，上传到公网，无需服务器搭建自己的博客，方便无论何时何地只要有网就能更新。&lt;/p&gt;&#xA;&lt;p&gt;主要原理：GitHub 新建一个&lt;strong&gt;私有仓库&lt;/strong&gt;存放源码，利用 &lt;strong&gt;Actions&lt;/strong&gt; 自动构建静态网站，推送 &lt;code&gt;public&lt;/code&gt; 文件夹到&lt;strong&gt;公有仓库&lt;/strong&gt;。众所周知，本地 push 静态网站到任意公共服务器，别人就能浏览我们的网站。但前提是静态网站如何生成？我们暂且不考虑如何搭建静态网站，因为构建静态网站的工具太多了，不用工具手搓 &lt;code&gt;.html&lt;/code&gt; 文件也行。所以这里主要是记录我自己的搭建过程。&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;参考视频：&lt;/strong&gt; &lt;a href=&#34;https://www.bilibili.com/video/BV1bovfeaEtQ?t=0.0&#34;&gt;B站教程&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;参考文章：&lt;/strong&gt; &lt;a href=&#34;https://letere-gzj.github.io/hugo-stack/p/hugo/custom-blog/#2-%E6%90%AD%E5%BB%BA%E5%8D%9A%E5%AE%A2&#34;&gt;使用 GitHub Actions 部署 Hugo 博客&lt;/a&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;hr&gt;&#xA;&lt;h2 id=&#34;1-准备工作&#34;&gt;1. 准备工作&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;已安装 &lt;strong&gt;Git&lt;/strong&gt;（用于推送到 GitHub 仓库）&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Hugo&lt;/strong&gt; 静态网站项目（需设置为公有仓库域名或自定义域名）&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;hr&gt;&#xA;&lt;h2 id=&#34;2-部署步骤&#34;&gt;2. 部署步骤&lt;/h2&gt;&#xA;&lt;h3 id=&#34;21-创建私有仓库&#34;&gt;2.1 创建私有仓库&lt;/h3&gt;&#xA;&lt;p&gt;命名为 &lt;code&gt;hugo-site&lt;/code&gt;（或任意名称）。&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;git add .&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;git commit -m &lt;span class=&#34;s2&#34;&gt;&amp;#34;初始提交&amp;#34;&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;git push&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;推送整个源代码到私有仓库。&lt;/p&gt;&#xA;&lt;p&gt;&lt;img alt=&#34;推送代码&#34; src=&#34;https://images.018111.xyz/2026/06/piclist-clipboard-images/20260602233207490.webp&#34;&gt;&lt;/p&gt;&#xA;&lt;p&gt;推送完成后，私有仓库显示源代码项目。&lt;/p&gt;&#xA;&lt;h3 id=&#34;22-创建公有仓库&#34;&gt;2.2 创建公有仓库&lt;/h3&gt;&#xA;&lt;p&gt;命名为 &lt;code&gt;hugo-public&lt;/code&gt;。&lt;/p&gt;&#xA;&lt;p&gt;&lt;img alt=&#34;创建公有仓库&#34; src=&#34;https://images.018111.xyz/2026/06/piclist-clipboard-images/20260602234944412.webp&#34;&gt;&lt;/p&gt;&#xA;&lt;h3 id=&#34;23-创建-token&#34;&gt;2.3 创建 Token&lt;/h3&gt;&#xA;&lt;p&gt;点击头像 → &lt;strong&gt;Settings&lt;/strong&gt; → &lt;strong&gt;Developer Settings&lt;/strong&gt; → &lt;strong&gt;Personal access tokens&lt;/strong&gt; → &lt;strong&gt;Tokens (classic)&lt;/strong&gt; → &lt;strong&gt;Generate new token (classic)&lt;/strong&gt;&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>
