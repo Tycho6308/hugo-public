@@ -30,6 +30,20 @@
                href="https://tycho6308.github.io/hugo-public/en/"/>
   </url>
   <url>
+    <loc>https://tycho6308.github.io/hugo-public/en/posts/blog-launch/</loc>
+    <lastmod>2026-06-02T00:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link
+               rel="alternate"
+               hreflang="zh"
+               href="https://tycho6308.github.io/hugo-public/posts/blog-launch/"/>
+    <xhtml:link
+               rel="alternate"
+               hreflang="en"
+               href="https://tycho6308.github.io/hugo-public/en/posts/blog-launch/"/>
+  </url>
+  <url>
     <loc>https://tycho6308.github.io/hugo-public/en/posts/hello-world/</loc>
     <lastmod>2026-06-02T00:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
