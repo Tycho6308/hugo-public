@@ -110,6 +110,16 @@
                href="https://bence.us/en/about/"/>
   </url>
   <url>
+    <loc>https://bence.us/en/tags/blog/</loc>
+    <lastmod>2026-06-02T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link
+               rel="alternate"
+               hreflang="en"
+               href="https://bence.us/en/tags/blog/"/>
+  </url>
+  <url>
     <loc>https://bence.us/en/posts/blog-launch/</loc>
     <lastmod>2026-06-02T00:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
@@ -122,6 +132,16 @@
                rel="alternate"
                hreflang="en"
                href="https://bence.us/en/posts/blog-launch/"/>
+  </url>
+  <url>
+    <loc>https://bence.us/en/tags/hello-world/</loc>
+    <lastmod>2026-06-02T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link
+               rel="alternate"
+               hreflang="en"
+               href="https://bence.us/en/tags/hello-world/"/>
   </url>
   <url>
     <loc>https://bence.us/en/posts/hello-world/</loc>
@@ -138,18 +158,14 @@
                href="https://bence.us/en/posts/hello-world/"/>
   </url>
   <url>
-    <loc>https://bence.us/en/tags/%E9%9A%8F%E7%AC%94/</loc>
+    <loc>https://bence.us/en/tags/life/</loc>
     <lastmod>2026-06-02T00:00:00+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
     <xhtml:link
                rel="alternate"
-               hreflang="zh"
-               href="https://bence.us/tags/%E9%9A%8F%E7%AC%94/"/>
-    <xhtml:link
-               rel="alternate"
                hreflang="en"
-               href="https://bence.us/en/tags/%E9%9A%8F%E7%AC%94/"/>
+               href="https://bence.us/en/tags/life/"/>
   </url>
   <url>
     <loc>https://bence.us/en/categories/</loc>

@@ -174,10 +174,6 @@
     <priority>0.3</priority>
     <xhtml:link
                rel="alternate"
-               hreflang="en"
-               href="https://bence.us/en/tags/%E9%9A%8F%E7%AC%94/"/>
-    <xhtml:link
-               rel="alternate"
                hreflang="zh"
                href="https://bence.us/tags/%E9%9A%8F%E7%AC%94/"/>
   </url>

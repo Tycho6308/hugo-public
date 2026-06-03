@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Life on Bence | Building Brands From China</title>
+    <link>https://bence.us/en/tags/life/</link>
+    <description>Recent content in Life on Bence | Building Brands From China</description>
+    <generator>Hugo</generator>
+    <language>en-US</language>
+    <lastBuildDate>Tue, 02 Jun 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://bence.us/en/tags/life/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Blog Launch! A Working Tuesday</title>
+      <link>https://bence.us/en/posts/blog-launch/</link>
+      <pubDate>Tue, 02 Jun 2026 00:00:00 +0000</pubDate>
+      <guid>https://bence.us/en/posts/blog-launch/</guid>
+      <description>&lt;p&gt;The blog is finally live!&lt;/p&gt;&#xA;&lt;p&gt;Today is just an ordinary Tuesday. Between work tasks, I managed to get this blog up and running.&lt;/p&gt;&#xA;&lt;h2 id=&#34;why-start-a-blog&#34;&gt;Why Start a Blog&lt;/h2&gt;&#xA;&lt;p&gt;I&amp;rsquo;ve always wanted a place of my own to write - sharing tech lessons, life thoughts, or just venting a bit.&lt;/p&gt;&#xA;&lt;h2 id=&#34;about-this-blog&#34;&gt;About This Blog&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Built with &lt;strong&gt;Hugo&lt;/strong&gt; static site generator&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://github.com/Livour/hugo-mana-theme&#34;&gt;Mana Theme&lt;/a&gt; with blue color customization&lt;/li&gt;&#xA;&lt;li&gt;Bilingual (Chinese primary / English)&lt;/li&gt;&#xA;&lt;li&gt;Auto-deployed via GitHub Actions&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;a-working-tuesday&#34;&gt;A Working Tuesday&lt;/h2&gt;&#xA;&lt;p&gt;Tuesday - the most awkward day of the week. Monday is over, but Friday is still far away. Morning commute, morning meetings, afternoon coding, evening overtime.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>
